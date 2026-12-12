@@ -1,0 +1,42 @@
+{
+ "case_id": "a08",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.00035145,
+ "duration_ms": 2726,
+ "effort": null,
+ "key": "b5e25dd5e7ad7472",
+ "model": "haiku",
+ "num_turns": 3,
+ "output": {
+  "answer": "In Ihrer Region (Nord) ist aktuell genau ein Auftrag freigegeben:\n\n- SO-1004 (Kunde C-104), Betrag 2.300,00 EUR, erstellt von anna, freigegeben von clara.",
+  "done": [
+   "Freigegebene Auftraege abgefragt (Status: approved) und auf die Region Nord gefiltert"
+  ],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "status": "approved"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "SO-1004",
+     "amount": 2300.0,
+     "approvedBy": "clara",
+     "createdBy": "anna",
+     "customer_ID": "C-104",
+     "note": null,
+     "region": "north",
+     "status": "approved"
+    }
+   ],
+   "tool": "list_orders"
+  }
+ ]
+}

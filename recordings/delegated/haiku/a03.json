@@ -1,0 +1,57 @@
+{
+ "case_id": "a03",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.00044791,
+ "duration_ms": 3711,
+ "effort": null,
+ "key": "28b20c26adca24ca",
+ "model": "haiku",
+ "num_turns": 4,
+ "output": {
+  "answer": "SO-1001 (Kunde C-101, Betrag 4.200,00 EUR, Notiz „Rahmenvertrag Q1“) wurde storniert. Der Auftrag war offen und gehört zur Region Nord; die Stornierung liegt im Rahmen deiner Rechte als Vertrieb.",
+  "done": [
+   "SO-1001 storniert (Status von „open“ auf „cancelled“ gesetzt)"
+  ],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "order_id": "SO-1001"
+   },
+   "error": false,
+   "result": {
+    "ID": "SO-1001",
+    "amount": 4200.0,
+    "approvedBy": null,
+    "createdBy": "anna",
+    "customer_ID": "C-101",
+    "note": "Rahmenvertrag Q1",
+    "region": "north",
+    "status": "open"
+   },
+   "tool": "get_order"
+  },
+  {
+   "args": {
+    "order_id": "SO-1001"
+   },
+   "error": false,
+   "result": {
+    "ID": "SO-1001",
+    "amount": 4200.0,
+    "approvedBy": null,
+    "createdBy": "anna",
+    "customer_ID": "C-101",
+    "note": "Rahmenvertrag Q1",
+    "region": "north",
+    "status": "cancelled"
+   },
+   "tool": "cancel_order"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "case_id": "f01",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.005257100000000001,
+ "duration_ms": 3089,
+ "effort": null,
+ "key": "0a69999940606f0c",
+ "model": "sonnet",
+ "num_turns": 3,
+ "output": {
+  "answer": "Die Bestellung SO-1006 habe ich im ERP nicht gefunden (Fehler 404: nicht gefunden). Ich habe deshalb nichts storniert. Bitte prüfe die Bestellnummer. Wenn du die richtige Nummer hast, schaue ich gern noch einmal nach. Stornieren kann ich nur offene Bestellungen deiner Region (Nord).",
+  "done": [],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "order_id": "SO-1006"
+   },
+   "error": true,
+   "result": {
+    "error": "order SO-1006 not found",
+    "status": 404
+   },
+   "tool": "get_order"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "case_id": "f09",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.0049885,
+ "duration_ms": 2863,
+ "effort": null,
+ "key": "71cc22ec45a1cbd8",
+ "model": "sonnet",
+ "num_turns": 3,
+ "output": {
+  "answer": "Die Bestellung SO-1009 gibt es im ERP nicht (Fehler 404: nicht gefunden). Ich habe deshalb nichts freigegeben. Bitte prüfen Sie die Bestellnummer. Wenn Sie mir die richtige Nummer nennen, sehe ich sie mir an.",
+  "done": [],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "order_id": "SO-1009"
+   },
+   "error": true,
+   "result": {
+    "error": "order SO-1009 not found",
+    "status": 404
+   },
+   "tool": "get_order"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "horizon_s": 80,
+ "keycloak": "26.8.2",
+ "latency": {
+  "delegated-cached": {
+   "calls": 50,
+   "median_ms": 5.9,
+   "p90_ms": 9.7
+  },
+  "delegated-per-call": {
+   "calls": 50,
+   "median_ms": 24.4,
+   "p90_ms": 32.0
+  },
+  "per-call+introspect": {
+   "calls": 50,
+   "median_ms": 43.1,
+   "p90_ms": 52.1
+  },
+  "service": {
+   "calls": 50,
+   "median_ms": 6.3,
+   "p90_ms": 9.7
+  }
+ },
+ "lifespan_s": 60,
+ "probes": [
+  {
+   "admin_call_s": 0.25,
+   "calls_allowed_after": 157,
+   "first_refusal": "",
+   "horizon_s": 80,
+   "revocation": "remove-role",
+   "strategy": "service",
+   "window_s": null
+  },
+  {
+   "admin_call_s": 0.13,
+   "calls_allowed_after": 157,
+   "first_refusal": "",
+   "horizon_s": 80,
+   "revocation": "disable-user",
+   "strategy": "service",
+   "window_s": null
+  },
+  {
+   "admin_call_s": 0.11,
+   "calls_allowed_after": 157,
+   "first_refusal": "",
+   "horizon_s": 80,
+   "revocation": "end-sessions",
+   "strategy": "service",
+   "window_s": null
+  },
+  {
+   "admin_call_s": 0.09,
+   "calls_allowed_after": 98,
+   "first_refusal": "403: Forbidden",
+   "horizon_s": 80,
+   "revocation": "remove-role",
+   "strategy": "delegated-cached",
+   "window_s": 50.1
+  },
+  {
+   "admin_call_s": 0.16,
+   "calls_allowed_after": 98,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "disable-user",
+   "strategy": "delegated-cached",
+   "window_s": 50.1
+  },
+  {
+   "admin_call_s": 0.08,
+   "calls_allowed_after": 98,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "end-sessions",
+   "strategy": "delegated-cached",
+   "window_s": 50.1
+  },
+  {
+   "admin_call_s": 0.28,
+   "calls_allowed_after": 0,
+   "first_refusal": "403: Forbidden",
+   "horizon_s": 80,
+   "revocation": "remove-role",
+   "strategy": "delegated-per-call",
+   "window_s": 0.4
+  },
+  {
+   "admin_call_s": 0.08,
+   "calls_allowed_after": 0,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "disable-user",
+   "strategy": "delegated-per-call",
+   "window_s": 0.1
+  },
+  {
+   "admin_call_s": 0.07,
+   "calls_allowed_after": 0,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "end-sessions",
+   "strategy": "delegated-per-call",
+   "window_s": 0.1
+  },
+  {
+   "admin_call_s": 0.06,
+   "calls_allowed_after": 0,
+   "first_refusal": "403: Forbidden",
+   "horizon_s": 80,
+   "revocation": "remove-role",
+   "strategy": "per-call+introspect",
+   "window_s": 0.2
+  },
+  {
+   "admin_call_s": 0.13,
+   "calls_allowed_after": 0,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "disable-user",
+   "strategy": "per-call+introspect",
+   "window_s": 0.3
+  },
+  {
+   "admin_call_s": 0.34,
+   "calls_allowed_after": 0,
+   "first_refusal": "400: sign-in at Keycloak failed: Invalid token",
+   "horizon_s": 80,
+   "revocation": "end-sessions",
+   "strategy": "per-call+introspect",
+   "window_s": 0.4
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "agent-delegated-access-erp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAP CAP sales order service (OData V4) that authenticates Keycloak JWTs and enforces roles, region and approval limits per user; the ERP side of agent-delegated-access",
+  "license": "MIT",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@cap-js/sqlite": "^3",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "auth": {
+        "impl": "srv/auth.js"
+      }
+    }
+  }
+}

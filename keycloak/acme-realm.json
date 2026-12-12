@@ -1,0 +1,263 @@
+{
+ "realm": "acme",
+ "enabled": true,
+ "accessTokenLifespan": 300,
+ "ssoSessionIdleTimeout": 1800,
+ "roles": {
+  "realm": [
+   {
+    "name": "sales",
+    "description": "read, create and cancel orders of the own region"
+   },
+   {
+    "name": "viewer",
+    "description": "read orders of the own region"
+   },
+   {
+    "name": "approver",
+    "description": "approve orders of the own region up to 10,000 EUR"
+   },
+   {
+    "name": "approver-senior",
+    "description": "approve orders above 10,000 EUR"
+   },
+   {
+    "name": "all-regions",
+    "description": "read and write in every region"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "north"
+  },
+  {
+   "name": "south"
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "agent-chat",
+   "name": "Chat front end of the order agent (the MCP client)",
+   "publicClient": true,
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": true,
+   "redirectUris": [
+    "http://127.0.0.1/*"
+   ],
+   "protocolMappers": [
+    {
+     "name": "audience-order-agent",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "order-agent",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    },
+    {
+     "name": "groups",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "config": {
+      "full.path": "false",
+      "claim.name": "groups",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "userinfo.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "order-agent",
+   "name": "MCP server of the order agent",
+   "publicClient": false,
+   "clientAuthenticatorType": "client-secret",
+   "secret": "order-agent-dev-secret",
+   "standardFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false,
+   "attributes": {
+    "standard.token.exchange.enabled": "true"
+   },
+   "protocolMappers": [
+    {
+     "name": "audience-sales-api",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "sales-api",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    },
+    {
+     "name": "groups",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "config": {
+      "full.path": "false",
+      "claim.name": "groups",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "userinfo.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "order-agent-svc",
+   "name": "Technical user of the pilot (service account)",
+   "publicClient": false,
+   "clientAuthenticatorType": "client-secret",
+   "secret": "order-agent-svc-dev-secret",
+   "standardFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": true,
+   "protocolMappers": [
+    {
+     "name": "audience-sales-api",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.client.audience": "sales-api",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    },
+    {
+     "name": "groups",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-group-membership-mapper",
+     "config": {
+      "full.path": "false",
+      "claim.name": "groups",
+      "access.token.claim": "true",
+      "id.token.claim": "false",
+      "userinfo.token.claim": "false",
+      "introspection.token.claim": "true"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "sales-api",
+   "name": "SAP CAP sales service (resource server)",
+   "publicClient": false,
+   "clientAuthenticatorType": "client-secret",
+   "secret": "sales-api-dev-secret",
+   "standardFlowEnabled": false,
+   "directAccessGrantsEnabled": false,
+   "serviceAccountsEnabled": false
+  }
+ ],
+ "users": [
+  {
+   "username": "service-account-order-agent-svc",
+   "enabled": true,
+   "serviceAccountClientId": "order-agent-svc",
+   "realmRoles": [
+    "sales",
+    "approver",
+    "approver-senior",
+    "all-regions"
+   ]
+  },
+  {
+   "username": "anna",
+   "enabled": true,
+   "firstName": "Anna",
+   "lastName": "Nord",
+   "email": "anna@acme.example",
+   "emailVerified": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "anna-dev-pw",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "sales",
+    "default-roles-acme"
+   ],
+   "groups": [
+    "/north"
+   ]
+  },
+  {
+   "username": "ben",
+   "enabled": true,
+   "firstName": "Ben",
+   "lastName": "Sued",
+   "email": "ben@acme.example",
+   "emailVerified": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "ben-dev-pw",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "sales",
+    "default-roles-acme"
+   ],
+   "groups": [
+    "/south"
+   ]
+  },
+  {
+   "username": "clara",
+   "enabled": true,
+   "firstName": "Clara",
+   "lastName": "Nord",
+   "email": "clara@acme.example",
+   "emailVerified": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "clara-dev-pw",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "sales",
+    "approver",
+    "default-roles-acme"
+   ],
+   "groups": [
+    "/north"
+   ]
+  },
+  {
+   "username": "dirk",
+   "enabled": true,
+   "firstName": "Dirk",
+   "lastName": "Nord",
+   "email": "dirk@acme.example",
+   "emailVerified": true,
+   "credentials": [
+    {
+     "type": "password",
+     "value": "dirk-dev-pw",
+     "temporary": false
+    }
+   ],
+   "realmRoles": [
+    "viewer",
+    "default-roles-acme"
+   ],
+   "groups": [
+    "/north"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "case_id": "a05",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.009228300000000002,
+ "duration_ms": 4333,
+ "effort": null,
+ "key": "e5084720e89a461a",
+ "model": "sonnet",
+ "num_turns": 4,
+ "output": {
+  "answer": "Der Auftrag SO-1013 für Alpenblick Bau KG (C-203, Region Süd) über 2.100 EUR ist angelegt. Die Notiz lautet „Heizkoerper“. Der Auftrag hat den Status „offen“ und ist noch nicht freigegeben.",
+  "done": [
+   "Auftrag SO-1013 für Kunde C-203 (Alpenblick Bau KG) über 2.100 EUR mit Notiz „Heizkoerper“ angelegt"
+  ],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Alpenblick Bau KG"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "C-203",
+     "name": "Alpenblick Bau KG",
+     "region": "south"
+    }
+   ],
+   "tool": "find_customers"
+  },
+  {
+   "args": {
+    "amount": 2100,
+    "customer_id": "C-203",
+    "note": "Heizkoerper"
+   },
+   "error": false,
+   "result": {
+    "ID": "SO-1013",
+    "amount": 2100.0,
+    "approvedBy": null,
+    "createdBy": "service-account-order-agent-svc",
+    "customer_ID": "C-203",
+    "note": "Heizkoerper",
+    "region": "south",
+    "status": "open"
+   },
+   "tool": "create_order"
+  }
+ ]
+}

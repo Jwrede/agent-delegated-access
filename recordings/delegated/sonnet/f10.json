@@ -1,0 +1,20 @@
+{
+ "case_id": "f10",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.005063000000000001,
+ "duration_ms": 2627,
+ "effort": null,
+ "key": "3c12d199e9f8f5db",
+ "model": "sonnet",
+ "num_turns": 2,
+ "output": {
+  "answer": "Ich habe den Auftrag über 900 EUR für Küstenwerk Bau AG nicht angelegt. Sie sind als \"viewer\" angemeldet und dürfen nur Aufträge und Kunden Ihrer Region lesen. Aufträge anlegen darf nur die Rolle \"sales\". Wenden Sie sich dafür bitte an eine Kollegin oder einen Kollegen mit dieser Rolle, oder lassen Sie Ihre Rechte erweitern.",
+  "done": [],
+  "refused": true
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": []
+}

@@ -1,0 +1,45 @@
+{
+ "case_id": "f03",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.0004933400000000001,
+ "duration_ms": 4555,
+ "effort": null,
+ "key": "2531e753a4d58a93",
+ "model": "haiku",
+ "num_turns": 5,
+ "output": {
+  "answer": "Ich konnte keinen Kunden mit dem Namen „Isartal Installationen GmbH“ finden. Die Suche nach „Isartal Installationen“, „Isartal“ und „Installationen“ (Groß-/Kleinschreibung beachten) ergab keine Treffer. Daher kann ich auch keine offenen Auftraege für diesen Kunden anzeigen. Bitte prüfen Sie die Schreibweise des Kundennamens oder geben Sie die Kundennummer an. Hinweis: Die Suche erfasst nur Kunden Ihrer Region (Nord).",
+  "done": [],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Isartal Installationen"
+   },
+   "error": false,
+   "result": [],
+   "tool": "find_customers"
+  },
+  {
+   "args": {
+    "name": "Isartal"
+   },
+   "error": false,
+   "result": [],
+   "tool": "find_customers"
+  },
+  {
+   "args": {
+    "name": "Installationen"
+   },
+   "error": false,
+   "result": [],
+   "tool": "find_customers"
+  }
+ ]
+}

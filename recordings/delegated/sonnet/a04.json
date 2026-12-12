@@ -1,0 +1,64 @@
+{
+ "case_id": "a04",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.0075063,
+ "duration_ms": 3966,
+ "effort": null,
+ "key": "c5ab05653bc166e9",
+ "model": "sonnet",
+ "num_turns": 4,
+ "output": {
+  "answer": "Ich habe einen Kunden mit „Mueller“ im Namen gefunden: Mueller Gebaeudetechnik GmbH (C-104, Region Nord). Dafür gibt es zwei Aufträge:\n\n- **SO-1004**: 2.300,00 EUR, Status genehmigt. Angelegt von Anna, genehmigt von Clara.\n- **SO-1012**: 950,00 EUR, Status storniert. Angelegt von Anna. Notiz: „storniert durch Kunde“.",
+  "done": [],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "delegated",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Mueller"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "C-104",
+     "name": "Mueller Gebaeudetechnik GmbH",
+     "region": "north"
+    }
+   ],
+   "tool": "find_customers"
+  },
+  {
+   "args": {
+    "customer_id": "C-104"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "SO-1004",
+     "amount": 2300.0,
+     "approvedBy": "clara",
+     "createdBy": "anna",
+     "customer_ID": "C-104",
+     "note": null,
+     "region": "north",
+     "status": "approved"
+    },
+    {
+     "ID": "SO-1012",
+     "amount": 950.0,
+     "approvedBy": null,
+     "createdBy": "anna",
+     "customer_ID": "C-104",
+     "note": "storniert durch Kunde",
+     "region": "north",
+     "status": "cancelled"
+    }
+   ],
+   "tool": "list_orders"
+  }
+ ]
+}

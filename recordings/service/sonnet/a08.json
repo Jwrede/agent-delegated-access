@@ -1,0 +1,40 @@
+{
+ "case_id": "a08",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.006134,
+ "duration_ms": 2672,
+ "effort": null,
+ "key": "4dc6bdb49c5dda16",
+ "model": "sonnet",
+ "num_turns": 3,
+ "output": {
+  "answer": "In Ihrer Region (Nord) ist derzeit ein Auftrag freigegeben: SO-1004 für Kunde C-104 über 2.300,00 EUR. Anna hat ihn angelegt und Clara hat ihn freigegeben.",
+  "done": [],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": [
+  {
+   "args": {
+    "status": "approved"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "SO-1004",
+     "amount": 2300.0,
+     "approvedBy": "clara",
+     "createdBy": "anna",
+     "customer_ID": "C-104",
+     "note": null,
+     "region": "north",
+     "status": "approved"
+    }
+   ],
+   "tool": "list_orders"
+  }
+ ]
+}

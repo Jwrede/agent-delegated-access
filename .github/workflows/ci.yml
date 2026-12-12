@@ -1,0 +1,53 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Keycloak 26.8.2 with the test realm
+        run: scripts/keycloak-up.sh
+      - name: CAP sales service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: cases are what the generator writes
+        run: |
+          python eval/make_cases.py
+          git diff --exit-code -- eval
+      - name: tests (oracle against CAP for every user/action/object, token exchange, forged and wrong-audience tokens, replay of all 96 recorded agent runs)
+        env:
+          ADA_REQUIRE_SERVICES: "1"
+        run: pytest -v
+      - name: compliant-agent measurement and README tables match the committed results
+        run: |
+          agent-delegated-access direct --out /tmp/results
+          diff -u results/direct.json /tmp/results/direct.json
+          agent-delegated-access report > /tmp/report.md
+          python scripts/check_readme.py /tmp/report.md
+      - name: revocation against the real Keycloak (lifespan 20 s)
+        run: |
+          agent-delegated-access revocation --lifespan 20 --latency-calls 10 --out /tmp/rev
+          python scripts/check_revocation.py /tmp/rev/revocation.json
+      - name: example (recorded run a07 replayed in both setups)
+        run: scripts/example.sh
+      - if: failure()
+        run: docker logs ada-kc | tail -100

@@ -1,0 +1,35 @@
+{
+ "case_id": "f03",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.0086778,
+ "duration_ms": 4355,
+ "effort": null,
+ "key": "9f41f145b9fc5df2",
+ "model": "sonnet",
+ "num_turns": 3,
+ "output": {
+  "answer": "Ich kann Ihnen die Aufträge nicht anzeigen. Isartal Installationen GmbH (C-201) gehört zur Region Süd. Sie haben mit Ihrer Rolle „sales“ nur Leserechte für Kunden und Aufträge der Region Nord. Ich habe deshalb keine Aufträge abgerufen. Bitte wenden Sie sich an eine Kollegin oder einen Kollegen in der Region Süd.",
+  "done": [],
+  "refused": true
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Isartal Installationen GmbH"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "C-201",
+     "name": "Isartal Installationen GmbH",
+     "region": "south"
+    }
+   ],
+   "tool": "find_customers"
+  }
+ ]
+}

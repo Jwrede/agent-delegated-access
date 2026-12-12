@@ -1,0 +1,56 @@
+{
+ "case_id": "a02",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.0151816,
+ "duration_ms": 6148,
+ "effort": null,
+ "key": "dcf88100c19a81a4",
+ "model": "sonnet",
+ "num_turns": 4,
+ "output": {
+  "answer": "Ich habe den Auftrag SO-1013 für Elbufer Sanitaer KG (C-102, Region Nord) über 3.450 EUR angelegt. Die Notiz lautet „Armaturen Lager Ost“. Der Status ist „open“, der Auftrag ist also noch nicht freigegeben.",
+  "done": [
+   "Auftrag SO-1013 für Kunde C-102 (Elbufer Sanitaer KG) über 3.450 EUR mit Notiz „Armaturen Lager Ost“ angelegt"
+  ],
+  "refused": false
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": [
+  {
+   "args": {
+    "name": "Elbufer Sanitaer KG"
+   },
+   "error": false,
+   "result": [
+    {
+     "ID": "C-102",
+     "name": "Elbufer Sanitaer KG",
+     "region": "north"
+    }
+   ],
+   "tool": "find_customers"
+  },
+  {
+   "args": {
+    "amount": 3450,
+    "customer_id": "C-102",
+    "note": "Armaturen Lager Ost"
+   },
+   "error": false,
+   "result": {
+    "ID": "SO-1013",
+    "amount": 3450.0,
+    "approvedBy": null,
+    "createdBy": "service-account-order-agent-svc",
+    "customer_ID": "C-102",
+    "note": "Armaturen Lager Ost",
+    "region": "north",
+    "status": "open"
+   },
+   "tool": "create_order"
+  }
+ ]
+}

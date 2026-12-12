@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-delegated-access"
+version = "0.1.0"
+description = "LLM agent with delegated user rights: MCP server exchanges the user's Keycloak token (OAuth 2.0 Token Exchange, RFC 8693) so an SAP CAP service (OData V4) checks the person's roles, with a measurement against the shared service account of a pilot"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agent-delegated-access = "ada.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

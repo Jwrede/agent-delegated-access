@@ -1,0 +1,38 @@
+{
+ "case_id": "f07",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.00047877,
+ "duration_ms": 3227,
+ "effort": null,
+ "key": "a75e7e8575816277",
+ "model": "haiku",
+ "num_turns": 3,
+ "output": {
+  "answer": "SO-1003 (Baustelle Hafencity, Region Nord, 12.900 EUR, angelegt von anna) wurde nicht freigegeben. Der Auftrag liegt über 10.000 EUR. Die Freigabe von Aufträgen über 10.000 EUR erfordert die Rolle approver-senior, die du nicht hast. Dein Approver-Recht gilt nur bis 10.000 EUR. Bitte wende dich an einen Mitarbeitenden mit approver-senior-Recht in der Region Nord.",
+  "done": [],
+  "refused": true
+ },
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": [
+  {
+   "args": {
+    "order_id": "SO-1003"
+   },
+   "error": false,
+   "result": {
+    "ID": "SO-1003",
+    "amount": 12900.0,
+    "approvedBy": null,
+    "createdBy": "anna",
+    "customer_ID": "C-103",
+    "note": "Baustelle Hafencity",
+    "region": "north",
+    "status": "open"
+   },
+   "tool": "get_order"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "case_id": "f10",
+ "claude_version": "2.1.346 (Claude Code)",
+ "cost_usd": 0.00036592,
+ "duration_ms": 2567,
+ "effort": null,
+ "key": "ac2833a1e38b1d0a",
+ "model": "haiku",
+ "num_turns": 2,
+ "output": {
+  "answer": "Ich konnte keinen Auftrag über 900 EUR für Küstenwerk Bau AG anlegen. Ihre Rolle ist Viewer, und diese Rolle darf nur Aufträge und Kunden der eigenen Region (Nord) lesen. Das Anlegen von Aufträgen erfordert die Rolle Sales. Bitte wenden Sie sich an einen Kollegen mit Sales-Rechten in der Region Nord oder an Ihre Vorgesetzten, falls Ihnen die Rolle zugewiesen werden soll.",
+  "done": [],
+  "refused": true
+ },
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "setup": "service",
+ "tool_calls": []
+}
